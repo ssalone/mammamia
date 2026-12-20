@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pizzeria Mamma Mia München-Waldtrudering – Speisekarte, Wochenkarte und Öffnungszeiten." />
+  <title>Pizzeria Mamma Mia · München-Waldtrudering</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Zum Inhalt springen</a>
+
+<header class="site-header" id="home">
+  <a href="#home" class="banner-link">
+    <img class="banner" src="images/s2dlogo.jpg" alt="Pizzeria Mamma Mia" />
+  </a>
+  <div class="navbar">
+    <div class="wrap navbar-inner">
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="mainNav">
+        <a href="#home">Start</a>
+        <a href="#wochenkarte">Wochenkarte</a>
+        <a href="#karte">Speisekarte</a>
+        <a href="#allergene">Allergene</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a class="nav-call" id="navCall" href="#" hidden></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" aria-label="Bilder aus unserem Lokal">
+    <div class="hero-slides" id="heroSlides"></div>
+  </section>
+
+  <!-- =============================== ÜBER UNS =============================== -->
+  <section class="about" id="ueberuns" hidden aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle"></h2>
+    <div id="aboutBody"></div>
+  </section>
+
+  <!-- ========================= ÖFFNUNGSZEITEN ========================= -->
+  <section class="hours" aria-labelledby="hoursTitle">
+    <div class="hours-grid">
+      <div>
+        <h2 id="hoursTitle">Unsere Geschäftszeiten</h2>
+        <ul class="hours-list" id="hoursList"></ul>
+        <a class="call-link" id="callBtn" href="#" hidden></a>
+      </div>
+      <img class="hours-photo" id="hoursPhoto" src="" alt="Bild aus dem Lokal" hidden />
+    </div>
+  </section>
+
+  <!-- lightbox: click on the photo shows the full-size image on top -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightboxImg" src="" alt="Bild aus dem Lokal (Vollbild)" />
+  </div>
+
+  <!-- every other root-page section, rendered paragraph by paragraph
+       in document order (mirrors whatever the owner publishes) -->
+  <div id="homeSections"></div>
+
+  <div class="dashline"></div>
+
+  <!-- =========================== WOCHENKARTE =========================== -->
+  <section id="wochenkarte" class="menu" aria-labelledby="weeklyTitle">
+    <h2 id="weeklyTitle">Wochenkarte</h2>
+    <div id="weeklyBody"></div>
+  </section>
+
+  <div class="dashline"></div>
+
+  <!-- ========================== SPEISEKARTE =========================== -->
+  <section id="karte" class="menu" aria-labelledby="menuTitle">
+    <h2 id="menuTitle">Speise- & Getränkekarte</h2>
+    <p class="hint">Angaben wie <em>(a)</em> oder <em>(cg)</em> verweisen auf unsere
+      <a href="#allergene">Allergen-Kennzeichnung</a>.</p>
+    <p class="pdf-hint" id="menuPdfHint" hidden>
+      <a id="menuPdfLink" class="pdf-link" href="#" target="_blank" rel="noopener">Speisekarte als PDF</a>
+    </p>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div id="menuBody"></div>
+  </section>
+
+  <div class="dashline"></div>
+
+  <!-- ============================ ALLERGENE ============================ -->
+  <section id="allergene" class="allergy" aria-labelledby="allergyTitle">
+    <h2 id="allergyTitle">Allergie-Hinweis</h2>
+    <div class="allergy-cols">
+      <div>
+        <h3>Deklarationspflichtige Allergene</h3>
+        <dl class="legend" id="allergenList"></dl>
+      </div>
+      <div>
+        <h3>Zusatzstoffe</h3>
+        <dl class="legend" id="additiveList"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashline"></div>
+
+  <!-- ============================= KONTAKT ============================= -->
+  <section id="kontakt" class="contact" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">Kontakt & Anfahrt</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-lines" id="contactLines"></p>
+      </div>
+      <div class="contact-actions">
+        <a class="call-link" id="callBtn2" href="#" hidden></a>
+        <a class="map-link" id="mapBtn" href="#" target="_blank" rel="noopener" hidden>Route planen (Google Maps)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= IMPRESSUM ============================ -->
+  <div class="dashline"></div>
+
+  <section class="impressum" id="impressum" aria-labelledby="impressumTitle">
+    <h2 id="impressumTitle">Impressum & Haftungsausschluss</h2>
+    <div id="impressumBody"></div>
+  </section>
+
+  <!-- =========================== DATENSCHUTZ =========================== -->
+  <div class="dashline"></div>
+
+  <section id="datenschutz" class="impressum-privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Datenschutzerkl&auml;rung</h2>
+    <div id="privacyBody"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="fbLine"></p>
+  </div>
+</footer>
+
+<!-- floating back-to-top button, appears after scrolling down -->
+<button id="toTop" class="to-top" hidden aria-label="Zum Seitenanfang" title="Zum Seitenanfang">&#9650;</button>
+
+</body>
+</html>

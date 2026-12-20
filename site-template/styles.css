@@ -1,0 +1,344 @@
+/* ============================================================
+   Pizzeria Mamma Mia — modern, responsive POC stylesheet
+   Mobile-first; breakpoints at 640px and 1024px.
+
+   Minimalist design faithful to the original site:
+   - white background, text #333333, headings/links #707070
+   - dividers #dddddd / #eeeeee, hover #f8f8f8
+   - fonts: "Trebuchet MS" (body), "Lucida Grande" (headings)
+   - plain text links instead of button pills
+   ============================================================ */
+
+:root {
+  --accent: #707070;        /* headings, links (original) */
+  --ink: #333333;           /* body text (original) */
+  --ink-soft: #707070;      /* secondary text (original) */
+  --card: #ffffff;          /* content (original) */
+  --line: #dddddd;          /* dividers (original) */
+  --line-soft: #eeeeee;
+  --hover: #f8f8f8;         /* nav hover (original) */
+  --font: "Trebuchet MS", Geneva, Arial, Helvetica, sans-serif;
+  --font-head: "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--card);
+  -webkit-text-size-adjust: 100%;
+  /* legal texts (privacy policy) contain long unbreakable strings
+     (URLs, domain lists) that would push the page wider than the
+     viewport and shove the fixed back-to-top button off-screen */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* text links in the original's style: #707070, hover underline */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: #fff; padding: 8px 14px;
+}
+.skip-link:focus { left: 8px; z-index: 100; }
+
+/* ---------------------------------------------------------- header */
+
+/* banner image on top — capped at its native 960px width, centered */
+.banner-link { display: block; max-width: 960px; margin: 0 auto; }
+.banner { width: 100%; height: auto; }
+
+/* nav bar below the banner; sticky so the menu is always reachable */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-inner {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: wrap; gap: 8px; padding-top: 6px; padding-bottom: 6px;
+}
+
+.nav-toggle {
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: 0; padding: 10px; cursor: pointer;
+  margin-right: auto;
+}
+.nav-toggle.visible { display: flex; }
+.nav-toggle span {
+  width: 26px; height: 3px; background: var(--ink); border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.site-nav {
+  display: none; width: 100%;
+  flex-direction: column; gap: 2px;
+}
+.site-nav.open { display: flex; }
+
+/* mirrors the original #sideblock .nav: gray links, hairline separators */
+.site-nav a {
+  padding: 6px 12px 6px 20px;
+  font-weight: normal; color: var(--accent);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 15px;
+}
+.site-nav a:hover { background: var(--hover); text-decoration: none; }
+.site-nav .nav-call { font-weight: bold; }
+
+/* desktop: horizontal menu inside the navbar */
+@media (min-width: 1024px) {
+  .navbar-inner { justify-content: flex-start; }
+  .nav-toggle { display: none; }
+  .site-nav {
+    display: flex !important; flex-direction: row; flex-wrap: wrap; width: auto;
+    align-items: center; gap: 6px;
+  }
+  .site-nav a {
+    border-bottom: 0; padding: 8px 14px;
+    font-family: var(--font-head); font-size: 16px;
+  }
+  .site-nav .nav-call { margin-left: 12px; }
+}
+
+/* ---------------------------------------------------------- layout */
+
+main { padding: 16px 0 40px; }
+
+/* hairline divider like the original .dashline */
+.dashline { border-top: 1px solid var(--line); margin: 24px 0; }
+
+section { margin: 32px 0; }
+
+h2, h3 { font-family: var(--font-head); }
+
+h2 { margin: 0 0 12px; color: var(--accent); font-size: 1.35rem; }
+
+/* ---------------------------------------------------------- hero */
+
+.hero { margin: 20px 0; }
+
+.hero-slides {
+  position: relative; width: 100%;
+  aspect-ratio: 500 / 245; overflow: hidden;
+  border: 1px solid var(--line);
+  background: #222;
+}
+.hero-slides img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-slides img.visible { opacity: 1; }
+
+.about { margin: 18px 0 24px; }
+.about p { font-size: .95rem; color: var(--ink-soft); }
+.about a { color: var(--accent); }
+
+.hero-intro {
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-style: italic; text-align: center; margin: 18px 6px 4px;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------- hours */
+
+.hours-grid { display: grid; gap: 24px; }
+
+/* plain list like the original — no bars, no tints */
+.hours-list { list-style: none; padding: 0; margin: 0; }
+.hours-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.hours-list li:nth-child(n+3) { font-weight: 600; }
+
+.hours-photo { border: 1px solid var(--line); margin: 0 auto; }
+.hours-photo.zoomable { cursor: zoom-in; }
+
+/* lightbox overlay for the full-size photo */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0, 0, 0, .82);
+  display: flex; align-items: center; justify-content: center;
+  cursor: zoom-out; padding: 24px;
+}
+/* display:flex above would override the hidden attribute */
+.lightbox[hidden] { display: none; }
+
+/* floating back-to-top button */
+.to-top {
+  position: fixed; right: 20px; bottom: 24px; z-index: 900;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--accent); background: var(--card); color: var(--accent);
+  font-size: 16px; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+/* phones: stay clear of heavily rounded display corners,
+   the gesture bar and the browser's bottom UI.
+   Plain px only — env() returns 0 without viewport-fit=cover
+   and can drop the whole declaration on older browsers. */
+@media (max-width: 640px) {
+  .to-top { right: 24px; bottom: 40px; }
+}
+.to-top:hover { background: var(--accent); color: #fff; }
+.to-top[hidden] { display: none; }
+.lightbox img {
+  max-width: calc(100vw - 48px); max-height: calc(100vh - 48px);
+  border: 1px solid #666; background: #fff;
+}
+
+/* plain text links instead of buttons */
+.call-link, .map-link {
+  display: inline-block; margin-top: 14px;
+  font-weight: bold; font-size: 1.05rem;
+}
+
+/* ---------------------------------------------------------- menu */
+
+.menu-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.menu-tabs button {
+  border: 1px solid var(--line); background: var(--card); color: var(--accent);
+  padding: 8px 14px; cursor: pointer;
+  font-weight: normal; font-size: .95rem;
+}
+/* mirrors the original w2dptablinks: selected = #707070 background, white text */
+.menu-tabs button[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+.hint { color: var(--ink-soft); font-size: .92rem; }
+
+/* "Speisekarte als PDF" download link */
+.pdf-hint { margin: 2px 0 10px; }
+.pdf-link {
+  display: inline-block; border: 1px solid var(--accent);
+  padding: 6px 14px; font-size: .92rem; color: var(--accent);
+}
+.pdf-link:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+.menu-category { margin-top: 26px; }
+.menu-category > h3 {
+  color: var(--accent); font-size: 1.2rem;
+  border-bottom: 1px solid var(--line); padding-bottom: 6px;
+}
+
+.dish { padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.dish:last-child { border-bottom: 0; }
+
+.dish-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.dish-name { font-weight: bold; margin: 0; }
+.dish-prices { display: flex; gap: 10px; margin: 0; white-space: nowrap; }
+.dish-prices span { font-weight: bold; color: var(--ink); }
+.dish-prices .size { font-size: .78em; color: var(--ink-soft); font-weight: normal; }
+.dish-desc { color: var(--ink-soft); margin: 2px 0 0; font-size: .95rem; }
+.dish-codes { color: var(--ink-soft); font-size: .85em; white-space: nowrap; }
+
+/* interactive allergen/additive codes: tooltip + link to the legend */
+.code-badge {
+  position: relative;
+  display: inline-block;
+  padding: 0 2px;
+  color: var(--accent);
+  font-weight: bold;
+  cursor: help;
+  border-bottom: 1px dotted var(--accent);
+}
+.code-badge:hover {
+  background: var(--hover);
+  text-decoration: none;
+  border-bottom-style: solid;
+}
+/* pure-CSS tooltip showing the meaning of the code */
+.code-badge::after {
+  content: attr(data-label);
+  position: absolute; left: 50%; bottom: 130%;
+  transform: translateX(-50%);
+  background: var(--hover); color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: normal; font-size: .78rem; line-height: 1.3;
+  padding: 4px 8px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease;
+  z-index: 20;
+}
+.code-badge:hover::after,
+.code-badge:focus::after { opacity: 1; }
+/* The centered, nowrap tooltip sticks out past the viewport edge when its
+   badge sits near the right side - it still occupies layout at opacity 0,
+   which creates a horizontal scrollbar and pushes fixed elements (back-to-top)
+   off-screen on phones. On touch/narrow screens a tap leads to the legend
+   anyway, so the tooltip is desktop-only. */
+@media (hover: none), (max-width: 1024px) {
+  .code-badge::after { content: none; }
+}
+/* highlight legend entry after following a badge link */
+.legend dt:target { background: var(--hover); outline: 1px solid var(--line); }
+
+.menu-note {
+  margin-top: 14px; padding: 10px 0 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: .95rem; font-style: italic;
+}
+
+/* ---------------------------------------------------------- allergy */
+
+.allergy-cols { display: grid; gap: 24px; }
+
+.legend { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.legend dt {
+  font-weight: bold; color: var(--ink);
+  padding: 1px 8px;
+}
+.legend dd { margin: 0; }
+
+/* ---------------------------------------------------------- contact */
+
+.contact-grid { display: grid; gap: 16px; }
+.contact-lines { margin: 0; }
+.contact-lines p { margin: 4px 0; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+
+/* ---------------------------------------------------------- impressum */
+
+/* impressum + privacy headings share the global h2 style */
+.impressum p { font-size: .9rem; color: var(--ink-soft); }
+
+/* ---------------------------------------------------------- footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 26px; font-size: .88rem; color: var(--ink-soft);
+}
+.site-footer p { margin: 4px 0; }
+.meta { font-size: .78rem; opacity: .75; }
+
+/* ------------------------------------------------- media queries */
+
+@media (min-width: 640px) {
+  .allergy-cols, .contact-grid, .hours-grid { grid-template-columns: 1fr 1fr; }
+  .hours-grid .hours-photo { grid-column: 2; grid-row: 1 / span 3; }
+}
+
+@media (min-width: 1024px) {
+  main { padding: 28px 0 56px; }
+}
